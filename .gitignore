@@ -1,0 +1,15 @@
+scratch/
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.zip
