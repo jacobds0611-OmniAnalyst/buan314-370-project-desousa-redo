@@ -1,0 +1,2 @@
+# Preserve exact publisher and manifest bytes on all platforms.
+data/raw/** -text
