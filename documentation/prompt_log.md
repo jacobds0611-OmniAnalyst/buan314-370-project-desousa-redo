@@ -21,12 +21,27 @@ This is the actual record of the restart on December 17, 2026 (Pacific time). En
 | 15 | 2026-12-17 | i thought that was my whole thing, and yes | Received approval to create a public repository under initially proposed name. Browser window inventory showed an existing repository under the apparent account jacobds0611-OmniAnalyst with that name and old school-practice topic. Stopped before creating or modifying a repository; requested approval for a new redo name to preserve old work. | documentation/prompt_log.md |
 | 16 | 2026-12-17 | sure | Approved distinct redo repository name; verified the signed-in account in GitHub, created and verified an empty public repository, preserved original, and created first local checkpoint (9187747); command-line push failed because credential manager could not launch; GitHub Desktop opened but UI connection was too slow to complete a push. Student must push locally or authorize a subsequent attempt. The exclamation mark was copied from GitHub greeting rather than being part of the username. | documentation/prompt_log.md; README.md; Git configuration |
 | 17 | 2026-12-17 | i dont see that | Provided alternative instructions for adding the existing local repository in GitHub Desktop and asked what screen is visible if controls are missing. | documentation/prompt_log.md |
+| 18 | 2026-12-17 | did i do it rigjt? | Verified student made local commit 8384b01 and the correct redo remote is configured. No remote-tracking main ref exists; public repository fetch via web tool unavailable, so push is not confirmed. Advised Publish branch / Push origin. | documentation/prompt_log.md |
+| 19 | 2026-12-17 | done | Verified local main and origin/main match at 8384b01 after student published the branch. Reviewed official EPA and NOAA pages and wrote and ran Part 4 R download script; EPA 2020 ZIP request failed with SSL connection error; script stopped without overwriting any raw file. Manual download or verified original raw files required. | documentation/prompt_log.md; scripts/01_download.R; documentation/data_provenance.md; documentation/raw_manifest.csv |
+| 20 | 2026-12-17 | this should be everything but if anything is missing let me know [attachments: original download manifest, NOAA station CSV, five EPA county ZIPs] | Read provided manifest, found byte-identical original raw files locally (all six MD5s match attachment manifest), copied them into new data/raw without changing sources, corrected R downloader from NOAA DLY to actual CSV, ran R checks: all row/column counts and hashes matched. Dictionary downloads failed with SSL connection errors; requested missing original EPA and NOAA documentation. | data/raw/*; scripts/01_download.R; documentation/raw_manifest.csv; documentation/dictionary_manifest.csv; documentation/data_provenance.md; documentation/prompt_log.md; .gitignore |
+| 21 | 2026-12-17 | i downloaded | Located both source dictionaries in Downloads; confirmed EPA and NOAA document identity and copied exact bytes into raw directory. R verified both dictionary files and all six sources. Read-only join-key plan confirmed 1827 unique dates per source, zero unmatched, and seven missing wind and four missing humidity values. Proposed one-to-one left join and requested analyst approval; no join performed. | data/raw/FileFormats.html; data/raw/readme.txt; documentation/dictionary_manifest.csv; documentation/raw_manifest.csv; scripts/02_plan_join.R; documentation/join_plan.md; documentation/data_provenance.md; documentation/prompt_log.md; README.md |
+| 22 | 2026-12-17 | let me analyse further | Paused pending student join approval; performed read-only check of missing weather dates. Seven wind and four humidity observations are missing on 11 distinct dates with no overlap; no raw or processed data changed. | documentation/prompt_log.md; documentation/join_plan.md |
+| 23 | 2026-12-17 | i agree lets retain | Analyst approved retaining all dates and missing measurements in the proposed join; ran the scoped one-to-one left join (1827 expected and actual; 121 columns, 0 dates dropped), profiled every source and joined column (283 combinations), checked target/category/weather ranges and flags, saved audit and proposed remaining cleaning choices for student approval. | scripts/03_join.R; scripts/04_audit.R; data/processed/fresno_joined.csv; output/tables/audit*.csv; output/tables/raw_column_audit.csv; documentation/wrangling_log.md; documentation/data_audit.md; documentation/cleaning_plan.md; documentation/join_plan.md; documentation/data_provenance.md; README.md; documentation/prompt_log.md |
 
 ## Open checks
 - User must review and rewrite the draft statements in their own wording.
 - Verify the exact origin, station, raw downloads and merge, and independently reproduce data checks in R.
 - Obtain approval before data modifications, software installation, GitHub repository creation, or other restricted actions.
 - Continue appending edits, failures, decisions, corrections and verification results as they happen. No invented prior prompts or commits.
+
+
+
+
+
+
+
+
+
 
 
 

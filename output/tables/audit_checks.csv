@@ -1,0 +1,17 @@
+"check","counts"
+"Duplicate date",0
+"Date outside scope",0
+"Missing AQI",0
+"AQI < 0",0
+"AQI category inconsistent",0
+"TMAX < TMIN",0
+"Precipitation < 0",0
+"Wind < 0",0
+"Humidity outside 0-100",0
+"Missing wind",7
+"Missing humidity",4
+"Nonempty NOAA quality flag TMAX",0
+"Nonempty NOAA quality flag TMIN",0
+"Nonempty NOAA quality flag PRCP",0
+"Nonempty NOAA quality flag AWND",0
+"Nonempty NOAA quality flag RHAV",0

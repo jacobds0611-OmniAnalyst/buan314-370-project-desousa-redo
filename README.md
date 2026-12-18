@@ -19,7 +19,16 @@ R. Numbered scripts and master script will be added after approval of the data p
 ## Script table
 | Script | Purpose | Inputs | Outputs |
 |---|---|---|---|
+| scripts/01_download.R | Verify exact raw files and source dictionaries | data/raw and original manifest | documentation/raw_manifest.csv; documentation/dictionary_manifest.csv |
+| scripts/02_plan_join.R | Read-only date-key and missing-weather checks | Verified raw files | documentation/join_plan.md |
 
 ## AI use
 ChatGPT is the coding assistant. The analyst chooses research questions, decisions, data changes and interpretation; the prompt log records the actual collaboration. Final statement pending.
 
+
+
+## Additional analysis scripts
+| Script | Purpose | Inputs | Outputs |
+|---|---|---|---|
+| scripts/03_join.R | Approved date join | Exact verified raw files | data/processed/fresno_joined.csv; documentation/wrangling_log.md |
+| scripts/04_audit.R | Profile every source and intermediate column | Raw and joined files | output/tables/raw_column_audit.csv; audit_checks.csv; audit_missing_examples.csv |

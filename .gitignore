@@ -13,3 +13,6 @@ Thumbs.db
 *.key
 *.pfx
 *.zip
+
+# Allow exact verified raw EPA archives (each under 50 MB).
+!data/raw/daily_aqi_by_county_*.zip
