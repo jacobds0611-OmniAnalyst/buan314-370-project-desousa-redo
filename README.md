@@ -32,3 +32,7 @@ ChatGPT is the coding assistant. The analyst chooses research questions, decisio
 |---|---|---|---|
 | scripts/03_join.R | Approved date join | Exact verified raw files | data/processed/fresno_joined.csv; documentation/wrangling_log.md |
 | scripts/04_audit.R | Profile every source and intermediate column | Raw and joined files | output/tables/raw_column_audit.csv; audit_checks.csv; audit_missing_examples.csv |
+
+| scripts/05_clean.R | Apply approved selection, unit conversion, derivation and lags | Joined data | data/processed/fresno_daily.csv; documentation/wrangling_log.md |
+| scripts/06_codebook.R | Compute all 23 codebook entries | Final analytical data | documentation/codebook.md; documentation/codebook.csv |
+| scripts/07_validate.R | Validate raw bytes, dimensions, categories, target, lags and missing values | Raw files, analytical data, codebook | output/tables/validation_results.csv |
