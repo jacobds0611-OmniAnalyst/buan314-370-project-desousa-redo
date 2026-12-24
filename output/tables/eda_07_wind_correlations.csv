@@ -1,0 +1,3 @@
+"scope","predictor","N","correlation","small_group"
+"All dates","wind_mph vs AQI",1820,-0.330012847895915,FALSE
+"All dates","wind_mph vs unhealthy",1820,-0.184221420134822,FALSE

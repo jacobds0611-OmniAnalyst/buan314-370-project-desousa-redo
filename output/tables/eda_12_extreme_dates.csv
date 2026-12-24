@@ -1,0 +1,12 @@
+"date","aqi","aqi_category","defining_pollutant","season","tmax_f","wind_mph"
+"2020-08-21",254,"Very Unhealthy","PM2.5","Summer",98.96,6.26342161775232
+"2020-08-22",243,"Very Unhealthy","PM2.5","Summer",98.96,4.25017895490336
+"2020-09-10",207,"Very Unhealthy","PM2.5","Fall",86,3.57909806728704
+"2020-09-13",346,"Hazardous","PM2.5","Fall",89.96,2.90801717967072
+"2020-09-14",290,"Very Unhealthy","PM10","Fall",93.92,4.69756621331424
+"2020-09-15",224,"Very Unhealthy","PM2.5","Fall",91.94,2.90801717967072
+"2020-09-16",274,"Very Unhealthy","PM2.5","Fall",91.94,1.78954903364352
+"2020-09-17",259,"Very Unhealthy","PM2.5","Fall",89.06,2.90801717967072
+"2020-10-05",207,"Very Unhealthy","PM2.5","Fall",93.92,2.90801717967072
+"2021-01-19",278,"Very Unhealthy","PM10","Winter",68,7.38188976377952
+"2021-10-03",223,"Very Unhealthy","PM2.5","Fall",87.08,3.57909806728704

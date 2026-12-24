@@ -1,0 +1,4 @@
+"case_id","case_name","aqi_yesterday","tmax_yesterday_f","wind_yesterday_mph","season","predicted_AQI","predicted_probability_raw","probability_outside_0_1","overall_predictors_outside_range","seasonal_predictors_outside_range"
+1,"Lower-concern morning",50,70,7,"Spring",51.1715661126622,-0.00179614752342375,TRUE,"None","None"
+2,"Potentially concerning hot day",100,100,4,"Summer",103.879916704201,0.433355428956491,FALSE,"None","None"
+3,"Continued poor air quality",150,95,3,"Fall",135.702097397694,0.742959124128201,FALSE,"None","None"

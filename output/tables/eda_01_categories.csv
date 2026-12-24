@@ -1,0 +1,7 @@
+"EPA AQI category","days","denominator","share","small_group"
+"Good",383,1827,0.209633278598796,FALSE
+"Moderate",1056,1827,0.57799671592775,FALSE
+"Unhealthy for Sensitive Groups",309,1827,0.169129720853859,FALSE
+"Unhealthy",68,1827,0.0372194854953476,FALSE
+"Very Unhealthy",10,1827,0.00547345374931582,TRUE
+"Hazardous",1,1827,0.000547345374931582,TRUE

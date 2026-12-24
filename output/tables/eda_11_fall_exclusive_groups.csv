@@ -1,0 +1,4 @@
+"group","N","mean_AQI","median_AQI","unhealthy_days","share_unhealthy","small_group"
+"Hot only",49,104.65306122449,100,24,0.489795918367347,FALSE
+"Calm only",211,90.7440758293839,80,53,0.251184834123223,FALSE
+"Hot and calm",84,130.821428571429,126,65,0.773809523809524,FALSE

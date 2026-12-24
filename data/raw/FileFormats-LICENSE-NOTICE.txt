@@ -1,0 +1,33 @@
+THIRD-PARTY LICENSE NOTICE - EPA FileFormats.html
+
+Source: U.S. Environmental Protection Agency, AirData file formats documentation.
+https://aqs.epa.gov/aqsweb/airdata/FileFormats.html
+
+The original archived FileFormats.html is reproduced unchanged. It contains
+human-readable third-party JavaScript source and retains its original notices.
+The following notices concern those embedded components, not the independent
+BUAN 314 analysis, datasets, R scripts, figures, or project documentation.
+
+1. Table of Contents generator, version 0.4
+   Author: Mihai Bazon (September 2002).
+   Modified by Troy D. Hanson (September 2006) and Stuart Rackham (2006, 2009).
+   The embedded notice states that the script is available under the GNU
+   General Public License and requires that its notice not be removed or
+   altered. No specific GPL version is stated in that notice; version 2 is
+   supplied here under the GPL's provision for unspecified version numbers.
+
+2. ASCIIMathML, version 1.4.7 (December 15, 2005)
+   Copyright (c) Peter Jipsen.
+   The embedded notice permits redistribution and modification under the
+   GNU General Public License, version 2 or (at the recipient's option)
+   any later version, and includes a disclaimer of warranty.
+
+The complete GNU General Public License, version 2, June 1991, is furnished
+in COPYING-GPL-2.0.txt alongside the unmodified archived HTML. The original
+embedded copyright, authorship, license and warranty notices remain intact.
+Recipients retain the rights granted by the original component licenses;
+this notice does not impose extra restrictions or change those terms.
+
+This component-specific notice does not assert a GPL license for the entire
+repository or for unrelated EPA or NOAA materials. No agency endorsement
+is implied.

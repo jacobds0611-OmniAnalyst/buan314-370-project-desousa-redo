@@ -1,0 +1,2 @@
+"N_total","N_used","N_excluded","R_squared","adjusted_R_squared","RMSE_AQI_points","mean_error","mean_absolute_error","actual_min","actual_max","predicted_min","predicted_max","residual_min","residual_max"
+1827,1819,8,0.639790249367904,0.638597501849255,21.2449388718153,1.06620167462456e-17,15.0312881414818,29,346,25.4415146847561,265.113368318735,-131.056607218391,181.65739646959

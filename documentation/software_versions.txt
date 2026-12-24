@@ -1,0 +1,39 @@
+BUAN 314-370 redo - Prompt 9.2: software version record
+Analyst: Jacob de Sousa
+Recorded: 2026-12-23 (America/Los_Angeles)
+
+Tested R environment
+R version: 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32 (64-bit Windows)
+Locale: C
+Execution: Rscript --vanilla, from the repository root.
+Evidence: saved Prompt 9.1 isolated run, scratch/replication_2a87d97511e/run_logs/run_info.txt; documentation/replication_9_1_review.md.
+Current R version and package versions were independently queried from the installed R 4.6.2 executable without sourcing or running the analysis scripts.
+
+Exact direct package versions (all included in the R distribution)
+Package       Version   Purpose
+base          4.6.2     Core R language, data operations and control flow
+utils         4.6.2     CSV input/output, ZIP extraction, downloads, combinations and run-log utilities
+tools         4.6.2     MD5 checksums for data and output files
+stats         4.6.2     Correlations, summaries, complete-case checks, regression, model predictions and coefficients
+graphics      4.6.2     Plotting and figure construction
+grDevices     4.6.2     PNG/PDF rendering, colors and graphic devices
+
+Restoration instructions (two sentences)
+Install the matching R 4.6.2 release (the 64-bit Windows ucrt build used in the tested environment); its standard distribution includes the exact versions of all six packages, so no separate CRAN installations are needed.
+In a clean R session verify R.version.string and vapply(c("base","utils","tools","stats","graphics","grDevices"), function(p) as.character(packageVersion(p)), character(1)), then follow the README reproduction instructions if these versions match.
+
+Dependency audit
+Reviewed scripts/01_download.R through scripts/17_model_cases.R and root run_all.R without executing them: R syntax parsing, function-call identification (including function symbols passed as arguments), explicit qualified namespace calls, local definitions and sourced helper inspection.
+No library(), require(), requireNamespace(), loadNamespace() or install.packages() calls were found; tools::md5sum is used explicitly in 01, 03, 07 and run_all.R.
+Standard packages used directly: base, utils, tools, stats, graphics and grDevices.
+The standard R session also attaches datasets and methods by default, but neither is a direct project-specific dependency; they come with the same R distribution and do not require individual installation.
+Script 10 is sourced by scripts 11, 15 and 16; graphics device functions in the helper are included in the record.
+Missing required packages: NONE (0).
+Third-party R packages required for the current master/17 analysis scripts: NONE (0).
+Other software: RStudio is optional and was not used in the local master-run test. This record covers current analysis scripts, not future static-report compilation or interactive-report build steps.
+
+Environment limitations
+The version query emitted the previously documented Windows startup warnings that LC_COLLATE, LC_CTYPE, LC_MONETARY and LC_TIME could not be set to C.UTF-8; it completed successfully with locale C.
+The Prompt 9.1 PDF comparison used an external PDF rasterizer only for verification, not as an analysis dependency; PDF metadata and fonts can vary across installations.
+No analyses were rerun, no packages installed or updated, and no cross-platform or fresh GitHub copy reproduction asserted.

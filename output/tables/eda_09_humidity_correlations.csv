@@ -1,0 +1,6 @@
+"scope","predictor","N","correlation","small_group"
+"All dates","humidity_pct",1823,-0.274391942396163,FALSE
+"Winter","humidity_pct",452,-0.0581298358032689,FALSE
+"Spring","humidity_pct",460,-0.544894814449098,FALSE
+"Summer","humidity_pct",457,-0.250725688631565,FALSE
+"Fall","humidity_pct",454,-0.364846710845597,FALSE

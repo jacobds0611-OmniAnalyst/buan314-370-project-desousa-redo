@@ -1,0 +1,5 @@
+"scope","predictor","N","correlation","small_group"
+"Winter","previous AQI vs AQI",451,0.722548986335419,FALSE
+"Spring","previous AQI vs AQI",460,0.677115388978176,FALSE
+"Summer","previous AQI vs AQI",460,0.716270984684629,FALSE
+"Fall","previous AQI vs AQI",455,0.777888371148668,FALSE

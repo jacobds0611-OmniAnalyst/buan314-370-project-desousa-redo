@@ -1,0 +1,7 @@
+"weather_group","sample","N","extreme_days_original","extreme_days_excluded","mean_AQI","median_AQI","unhealthy_days","share_unhealthy","small_group"
+"Hot and calm","All observations",84,4,0,130.821428571429,126,65,0.773809523809524,FALSE
+"Hot and calm","AQI <=200 only",80,4,4,124.925,122,61,0.7625,FALSE
+"Hot but not calm","All observations",49,0,0,104.65306122449,100,24,0.489795918367347,FALSE
+"Hot but not calm","AQI <=200 only",49,0,0,104.65306122449,100,24,0.489795918367347,FALSE
+"Calm but not hot","All observations",211,4,0,90.7440758293839,80,53,0.251184834123223,FALSE
+"Calm but not hot","AQI <=200 only",207,4,4,87.4975845410628,80,49,0.236714975845411,FALSE

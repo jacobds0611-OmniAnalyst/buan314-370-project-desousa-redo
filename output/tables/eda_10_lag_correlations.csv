@@ -1,0 +1,3 @@
+"scope","predictor","N","correlation","small_group"
+"All valid pairs","previous AQI vs AQI",1826,0.784958054342148,FALSE
+"All valid pairs","previous AQI vs unhealthy",1826,0.620696412272736,FALSE

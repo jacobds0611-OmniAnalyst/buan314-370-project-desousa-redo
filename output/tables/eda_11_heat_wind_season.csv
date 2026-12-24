@@ -1,0 +1,21 @@
+"season","heat_band","wind_band","N","mean_AQI","median_AQI","unhealthy_days","share_unhealthy","small_group"
+"Winter","Below 90 F","Breezy (10 mph or more)",20,38.55,37.5,0,0,TRUE
+"Winter","Below 90 F","Calm (under 5 mph)",333,82.3573573573574,80,64,0.192192192192192,FALSE
+"Winter","Below 90 F","Light (5 to under 10 mph)",96,54.9895833333333,52,2,0.0208333333333333,FALSE
+"Spring","90 F or higher","Breezy (10 mph or more)",3,58.6666666666667,61,0,0,TRUE
+"Spring","90 F or higher","Calm (under 5 mph)",9,96.4444444444444,100,3,0.333333333333333,TRUE
+"Spring","90 F or higher","Light (5 to under 10 mph)",43,93.8372093023256,93,19,0.441860465116279,FALSE
+"Spring","Below 90 F","Breezy (10 mph or more)",76,45.9473684210526,44,0,0,FALSE
+"Spring","Below 90 F","Calm (under 5 mph)",113,55.7433628318584,55,0,0,FALSE
+"Spring","Below 90 F","Light (5 to under 10 mph)",212,49.5377358490566,48,0,0,FALSE
+"Summer","90 F or higher","Breezy (10 mph or more)",20,55.75,51,0,0,TRUE
+"Summer","90 F or higher","Calm (under 5 mph)",20,125.8,124,14,0.7,TRUE
+"Summer","90 F or higher","Light (5 to under 10 mph)",358,95.8296089385475,93,137,0.38268156424581,FALSE
+"Summer","Below 90 F","Breezy (10 mph or more)",25,49.28,45,0,0,TRUE
+"Summer","Below 90 F","Calm (under 5 mph)",1,77,77,0,0,TRUE
+"Summer","Below 90 F","Light (5 to under 10 mph)",36,63.3333333333333,56.5,2,0.0555555555555556,FALSE
+"Fall","90 F or higher","Calm (under 5 mph)",84,130.821428571429,126,65,0.773809523809524,FALSE
+"Fall","90 F or higher","Light (5 to under 10 mph)",49,104.65306122449,100,24,0.489795918367347,FALSE
+"Fall","Below 90 F","Breezy (10 mph or more)",14,65.8571428571429,60,1,0.0714285714285714,TRUE
+"Fall","Below 90 F","Calm (under 5 mph)",211,90.7440758293839,80,53,0.251184834123223,FALSE
+"Fall","Below 90 F","Light (5 to under 10 mph)",97,57.4948453608247,56,4,0.0412371134020619,FALSE

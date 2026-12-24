@@ -1,0 +1,4 @@
+"wind_band","N","mean_AQI","median_AQI","unhealthy_days","share_unhealthy","small_group"
+"Breezy (10 mph or more)",158,48.7848101265823,44,1,0.00632911392405063,FALSE
+"Calm (under 5 mph)",771,87.3164721141375,80,199,0.25810635538262,FALSE
+"Light (5 to under 10 mph)",891,75.317620650954,65,188,0.210998877665544,FALSE

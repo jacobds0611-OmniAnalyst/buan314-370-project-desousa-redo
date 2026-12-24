@@ -1,0 +1,11 @@
+"scope","predictor","N","correlation","small_group"
+"All dates","tmax_f",1827,0.405490529221143,FALSE
+"All dates","tmin_f",1827,0.340292061301289,FALSE
+"Winter","tmax_f",452,0.163723497742748,FALSE
+"Winter","tmin_f",452,-0.267540608991675,FALSE
+"Spring","tmax_f",460,0.696592734330408,FALSE
+"Spring","tmin_f",460,0.573268246624282,FALSE
+"Summer","tmax_f",460,0.591836079199537,FALSE
+"Summer","tmin_f",460,0.563551142446027,FALSE
+"Fall","tmax_f",455,0.440196208331181,FALSE
+"Fall","tmin_f",455,0.310969703090754,FALSE
