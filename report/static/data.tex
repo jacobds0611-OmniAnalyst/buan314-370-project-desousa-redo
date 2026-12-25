@@ -1,0 +1,27 @@
+\section{Data}
+This project combines air quality and weather data for Fresno County from January 1, 2020, through December 31, 2024. The air quality data came from the EPA AirData database, while the weather data came from NOAA's Fresno Yosemite International Airport station. Each observation represents one calendar day, and the two datasets were combined using their dates. The final dataset contains 1,827 daily observations and 23 variables, providing information about air quality, temperature, wind, precipitation and humidity.
+\noindent Data sources: \cite{epa,noaa}; source documentation: \cite{epaformats,noaareadme,noaastation}. See Table~\ref{tab:keyvars} and Appendix~\ref{app:codebook}.
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Key variables (full codebook in Appendix A)}\label{tab:keyvars}
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}X p{0.17\linewidth}@{}}
+\toprule
+Variable & Description & Unit \\
+\midrule
+date & Calendar day & ISO date \\
+season & Meteorological season & category \\
+aqi & Daily Air Quality Index, Fresno County & AQI points \\
+unhealthy & AQI above 100 indicator & 0/1 \\
+defining\_pollutant & Pollutant with highest reported AQI & category \\
+tmax\_f & Daily high temperature & degrees F \\
+tmin\_f & Daily low temperature & degrees F \\
+precip\_in & Daily precipitation & inches \\
+wind\_mph & Average daily wind speed & mph \\
+humidity\_pct & Average daily relative humidity & percent \\
+aqi\_yesterday & Previous calendar day's AQI & AQI points \\
+tmax\_yesterday\_f & Previous day's high temperature & degrees F \\
+wind\_yesterday\_mph & Previous day's average wind speed & mph \\
+\bottomrule
+\end{tabularx}
+\end{table}

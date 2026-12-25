@@ -1,0 +1,8 @@
+\section{Limitations}
+There are several limitations to consider when looking at the results of this analysis. First, the dataset only covers Fresno County from 2020 through 2024, so the findings may not represent other locations or future years. The weather information came from Fresno Yosemite International Airport, meaning conditions could be different in other parts of the county. Also, county AQI represents the highest valid reported reading and does not necessarily reflect the air quality experienced by every neighborhood. Some weather measurements were missing, which reduced the number of observations available for the models.
+
+The predictive models also had limitations. The numerical model had an RMSE of 21.24 AQI points, meaning its predictions sometimes differed considerably from actual AQI values, especially on extremely unhealthy days. The linear probability model missed 200 of the 387 unhealthy days and produced some predictions outside the valid probability range. This shows that neither model should be relied on by itself.
+
+Another limitation is that both models were evaluated using the same historical observations used to develop them. Neither was tested on future data, so their actual forecasting performance is still unknown. Additionally, previous-day measurements may not always be available early enough for advisory decisions.
+
+Finally, the analysis identified relationships between weather and air quality but did not prove that weather conditions caused unhealthy air. The dataset also did not establish the specific sources of pollution. These limitations should be considered when using the findings to plan public advisories.

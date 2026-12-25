@@ -1,0 +1,170 @@
+\section*{Supplementary figures and tables}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\linewidth,height=0.75\textheight,keepaspectratio]{figures/eda_02_weather_by_season.pdf}
+\caption{Weather patterns by season}\label{fig:eda_02_weather_by_season}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\linewidth,height=0.75\textheight,keepaspectratio]{figures/eda_06_temperature_and_aqi.pdf}
+\caption{Daily temperature and AQI}\label{fig:eda_06_temperature_and_aqi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\linewidth,height=0.75\textheight,keepaspectratio]{figures/eda_08_rain_and_aqi.pdf}
+\caption{Precipitation and air quality}\label{fig:eda_08_rain_and_aqi}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\linewidth,height=0.75\textheight,keepaspectratio]{figures/eda_09_humidity_by_season.pdf}
+\caption{Humidity and AQI by season}\label{fig:eda_09_humidity_by_season}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\linewidth,height=0.75\textheight,keepaspectratio]{figures/eda_12_extreme_and_missing.pdf}
+\caption{Missing measurements and extreme AQI values}\label{fig:eda_12_extreme_and_missing}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\linewidth,height=0.75\textheight,keepaspectratio]{figures/model_aqi_residuals.pdf}
+\caption{Numerical AQI model: residuals}\label{fig:model_aqi_residuals}
+\end{figure}
+\noindent Variable key for the detailed correlation and pairwise count tables:
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Variable key for detailed correlation tables}\label{tab:corrkey}
+\begin{tabularx}{\linewidth}{@{}l p{0.33\linewidth} X@{}}
+\toprule
+ID & Variable & Description \\
+\midrule
+V1 & aqi & Daily Air Quality Index, Fresno County \\
+V2 & sites\_reporting & Monitoring sites reporting AQI \\
+V3 & tmax\_f & Daily high temperature \\
+V4 & tmin\_f & Daily low temperature \\
+V5 & precip\_in & Daily precipitation \\
+V6 & wind\_mph & Average daily wind speed \\
+V7 & humidity\_pct & Average daily relative humidity \\
+V8 & year & Calendar year \\
+V9 & month & Calendar month \\
+V10 & weekend & Weekend indicator \\
+V11 & aqi\_yesterday & Previous calendar day's AQI \\
+V12 & unhealthy & AQI above 100 indicator \\
+V13 & rain\_day & Measurable precipitation indicator \\
+V14 & tmax\_yesterday\_f & Previous day's high temperature \\
+V15 & tmin\_yesterday\_f & Previous day's low temperature \\
+V16 & precip\_yesterday\_in & Previous day's precipitation \\
+V17 & wind\_yesterday\_mph & Previous day's average wind speed \\
+V18 & humidity\_yesterday\_pct & Previous day's average relative humidity \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Pearson correlations, rounded to three decimal places for display (panel 1)}\label{tab:corr1}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Variable & V1 & V2 & V3 & V4 & V5 & V6 & V7 & V8 & V9 \\
+\midrule
+V1 & 1.000 & -0.048 & 0.405 & 0.340 & -0.200 & -0.330 & -0.274 & -0.121 & 0.294 \\
+V2 & -0.048 & 1.000 & -0.011 & -0.015 & 0.044 & 0.051 & 0.003 & 0.150 & 0.023 \\
+V3 & 0.405 & -0.011 & 1.000 & 0.935 & -0.251 & 0.280 & -0.871 & -0.010 & 0.169 \\
+V4 & 0.340 & -0.015 & 0.935 & 1.000 & -0.136 & 0.386 & -0.738 & 0.015 & 0.202 \\
+V5 & -0.200 & 0.044 & -0.251 & -0.136 & 1.000 & 0.187 & 0.326 & 0.046 & -0.071 \\
+V6 & -0.330 & 0.051 & 0.280 & 0.386 & 0.187 & 1.000 & -0.318 & 0.019 & -0.131 \\
+V7 & -0.274 & 0.003 & -0.871 & -0.738 & 0.326 & -0.318 & 1.000 & 0.079 & -0.073 \\
+V8 & -0.121 & 0.150 & -0.010 & 0.015 & 0.046 & 0.019 & 0.079 & 1.000 & 0.000 \\
+V9 & 0.294 & 0.023 & 0.169 & 0.202 & -0.071 & -0.131 & -0.073 & 0.000 & 1.000 \\
+V10 & -0.023 & 0.024 & -0.005 & 0.009 & 0.001 & 0.028 & 0.036 & 0.001 & -0.001 \\
+V11 & 0.785 & -0.063 & 0.380 & 0.356 & -0.155 & -0.189 & -0.256 & -0.122 & 0.297 \\
+V12 & 0.788 & -0.006 & 0.356 & 0.322 & -0.108 & -0.184 & -0.235 & -0.061 & 0.230 \\
+V13 & -0.297 & 0.028 & -0.355 & -0.197 & 0.606 & 0.168 & 0.423 & 0.069 & -0.093 \\
+V14 & 0.367 & -0.006 & 0.958 & 0.936 & -0.211 & 0.367 & -0.836 & -0.011 & 0.182 \\
+V15 & 0.307 & -0.017 & 0.903 & 0.957 & -0.148 & 0.409 & -0.718 & 0.015 & 0.210 \\
+V16 & -0.192 & 0.012 & -0.252 & -0.173 & 0.191 & 0.009 & 0.284 & 0.047 & -0.076 \\
+V17 & -0.339 & 0.034 & 0.242 & 0.298 & 0.097 & 0.581 & -0.305 & 0.021 & -0.133 \\
+V18 & -0.244 & -0.001 & -0.844 & -0.745 & 0.204 & -0.358 & 0.925 & 0.080 & -0.089 \\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Pearson correlations, rounded to three decimal places for display (panel 2)}\label{tab:corr2}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Variable & V10 & V11 & V12 & V13 & V14 & V15 & V16 & V17 & V18 \\
+\midrule
+V1 & -0.023 & 0.785 & 0.788 & -0.297 & 0.367 & 0.307 & -0.192 & -0.339 & -0.244 \\
+V2 & 0.024 & -0.063 & -0.006 & 0.028 & -0.006 & -0.017 & 0.012 & 0.034 & -0.001 \\
+V3 & -0.005 & 0.380 & 0.356 & -0.355 & 0.958 & 0.903 & -0.252 & 0.242 & -0.844 \\
+V4 & 0.009 & 0.356 & 0.322 & -0.197 & 0.936 & 0.957 & -0.173 & 0.298 & -0.745 \\
+V5 & 0.001 & -0.155 & -0.108 & 0.606 & -0.211 & -0.148 & 0.191 & 0.097 & 0.204 \\
+V6 & 0.028 & -0.189 & -0.184 & 0.168 & 0.367 & 0.409 & 0.009 & 0.581 & -0.358 \\
+V7 & 0.036 & -0.256 & -0.235 & 0.423 & -0.836 & -0.718 & 0.284 & -0.305 & 0.925 \\
+V8 & 0.001 & -0.122 & -0.061 & 0.069 & -0.011 & 0.015 & 0.047 & 0.021 & 0.080 \\
+V9 & -0.001 & 0.297 & 0.230 & -0.093 & 0.182 & 0.210 & -0.076 & -0.133 & -0.089 \\
+V10 & 1.000 & 0.033 & -0.003 & 0.036 & 0.007 & 0.005 & 0.003 & -0.022 & 0.012 \\
+V11 & 0.033 & 1.000 & 0.621 & -0.224 & 0.406 & 0.341 & -0.200 & -0.330 & -0.275 \\
+V12 & -0.003 & 0.621 & 1.000 & -0.171 & 0.333 & 0.293 & -0.108 & -0.206 & -0.223 \\
+V13 & 0.036 & -0.224 & -0.171 & 1.000 & -0.301 & -0.205 & 0.300 & 0.077 & 0.312 \\
+V14 & 0.007 & 0.406 & 0.333 & -0.301 & 1.000 & 0.935 & -0.251 & 0.279 & -0.871 \\
+V15 & 0.005 & 0.341 & 0.293 & -0.205 & 0.935 & 1.000 & -0.136 & 0.385 & -0.738 \\
+V16 & 0.003 & -0.200 & -0.108 & 0.300 & -0.251 & -0.136 & 1.000 & 0.187 & 0.326 \\
+V17 & -0.022 & -0.330 & -0.206 & 0.077 & 0.279 & 0.385 & 0.187 & 1.000 & -0.317 \\
+V18 & 0.012 & -0.275 & -0.223 & 0.312 & -0.871 & -0.738 & 0.326 & -0.317 & 1.000 \\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Pairwise observation counts (panel 1)}\label{tab:counts1}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Variable & V1 & V2 & V3 & V4 & V5 & V6 & V7 & V8 & V9 \\
+\midrule
+V1 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V2 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V3 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V4 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V5 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V6 & 1820 & 1820 & 1820 & 1820 & 1820 & 1820 & 1816 & 1820 & 1820 \\
+V7 & 1823 & 1823 & 1823 & 1823 & 1823 & 1816 & 1823 & 1823 & 1823 \\
+V8 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V9 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V10 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V11 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 & 1826 & 1826 \\
+V12 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V13 & 1827 & 1827 & 1827 & 1827 & 1827 & 1820 & 1823 & 1827 & 1827 \\
+V14 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 & 1826 & 1826 \\
+V15 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 & 1826 & 1826 \\
+V16 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 & 1826 & 1826 \\
+V17 & 1819 & 1819 & 1819 & 1819 & 1819 & 1814 & 1815 & 1819 & 1819 \\
+V18 & 1822 & 1822 & 1822 & 1822 & 1822 & 1815 & 1818 & 1822 & 1822 \\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Pairwise observation counts (panel 2)}\label{tab:counts2}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Variable & V10 & V11 & V12 & V13 & V14 & V15 & V16 & V17 & V18 \\
+\midrule
+V1 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V2 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V3 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V4 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V5 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V6 & 1820 & 1819 & 1820 & 1820 & 1819 & 1819 & 1819 & 1814 & 1815 \\
+V7 & 1823 & 1822 & 1823 & 1823 & 1822 & 1822 & 1822 & 1815 & 1818 \\
+V8 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V9 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V10 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V11 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V12 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V13 & 1827 & 1826 & 1827 & 1827 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V14 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V15 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V16 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1826 & 1819 & 1822 \\
+V17 & 1819 & 1819 & 1819 & 1819 & 1819 & 1819 & 1819 & 1819 & 1815 \\
+V18 & 1822 & 1822 & 1822 & 1822 & 1822 & 1822 & 1822 & 1815 & 1822 \\
+\bottomrule\end{tabular}}
+\end{table}

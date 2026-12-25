@@ -1,0 +1,191 @@
+\section{Codebook}\label{app:codebook}
+One row per variable in data/processed/fresno\_daily.csv; observed ranges and missing counts computed by scripts/06\_codebook.R. Raw definitions: EPA FileFormats.html and NOAA readme.txt; derived definitions were approved by the analyst.
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\caption{Full analytical dataset codebook}\label{tab:codebook}\\
+\toprule Variable & Definition and metadata \\\midrule\endfirsthead
+\toprule Variable & Definition and metadata \\\midrule\endhead
+date & Calendar day\\[-2pt]
+ & \textit{Type / units:} Date / ISO date\\
+ & \textit{Allowed:} 2020-01-01 to 2024-12-31\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} EPA Date\\
+ & \textit{Transformation:} ISO calendar date\\
+ & \textit{Definition source:} EPA AirData FileFormats.html; county AQI description\\
+ & \textit{Observed:} 2020-01-01 to 2024-12-31\\\midrule
+aqi & Daily Air Quality Index, Fresno County\\[-2pt]
+ & \textit{Type / units:} integer / AQI points\\
+ & \textit{Allowed:} Nonnegative AQI points\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} EPA AQI\\
+ & \textit{Transformation:} Unchanged\\
+ & \textit{Definition source:} EPA AirData FileFormats.html; county AQI description\\
+ & \textit{Observed:} 29 to 346\\\midrule
+aqi\_category & EPA AQI category\\[-2pt]
+ & \textit{Type / units:} category / category\\
+ & \textit{Allowed:} Good; Moderate; Unhealthy for Sensitive Groups; Unhealthy; Very Unhealthy; Hazardous\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} EPA Category\\
+ & \textit{Transformation:} Unchanged\\
+ & \textit{Definition source:} EPA AirData FileFormats.html; county AQI description\\
+ & \textit{Observed:} Good; Hazardous; Moderate; Unhealthy; Unhealthy for Sensitive Groups; Very Unhealthy\\\midrule
+defining\_pollutant & Pollutant with highest reported AQI\\[-2pt]
+ & \textit{Type / units:} category / category\\
+ & \textit{Allowed:} Ozone; PM2.5; PM10\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} EPA Defining Parameter\\
+ & \textit{Transformation:} Unchanged\\
+ & \textit{Definition source:} EPA AirData FileFormats.html; county AQI description\\
+ & \textit{Observed:} Ozone; PM10; PM2.5\\\midrule
+sites\_reporting & Monitoring sites reporting AQI\\[-2pt]
+ & \textit{Type / units:} integer / sites\\
+ & \textit{Allowed:} Positive integer\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} EPA Number of Sites Reporting\\
+ & \textit{Transformation:} Unchanged\\
+ & \textit{Definition source:} EPA AirData FileFormats.html; county AQI description\\
+ & \textit{Observed:} 8 to 11\\\midrule
+tmax\_f & Daily high temperature\\[-2pt]
+ & \textit{Type / units:} number / degrees F\\
+ & \textit{Allowed:} Observed weather measurement\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} NOAA TMAX\\
+ & \textit{Transformation:} Tenths C /10 *9/5 +32\\
+ & \textit{Definition source:} NOAA GHCN-Daily readme.txt\\
+ & \textit{Observed:} 41 to 114.08\\\midrule
+tmin\_f & Daily low temperature\\[-2pt]
+ & \textit{Type / units:} number / degrees F\\
+ & \textit{Allowed:} Observed weather measurement\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} NOAA TMIN\\
+ & \textit{Transformation:} Tenths C /10 *9/5 +32\\
+ & \textit{Definition source:} NOAA GHCN-Daily readme.txt\\
+ & \textit{Observed:} 31.1 to 84.02\\\midrule
+precip\_in & Daily precipitation\\[-2pt]
+ & \textit{Type / units:} number / inches\\
+ & \textit{Allowed:} Nonnegative\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} NOAA PRCP\\
+ & \textit{Transformation:} Tenths mm /10 /25.4\\
+ & \textit{Definition source:} NOAA GHCN-Daily readme.txt\\
+ & \textit{Observed:} 0 to 2.1614173\\\midrule
+wind\_mph & Average daily wind speed\\[-2pt]
+ & \textit{Type / units:} number / mph\\
+ & \textit{Allowed:} Nonnegative\\
+ & \textit{Missing n (\%):} 7 (0.383\%)\\
+ & \textit{Source:} NOAA AWND\\
+ & \textit{Transformation:} Tenths m/s /10 *2.2369362920544\\
+ & \textit{Definition source:} NOAA GHCN-Daily readme.txt\\
+ & \textit{Observed:} 0.44738726 to 18.342878\\\midrule
+humidity\_pct & Average daily relative humidity\\[-2pt]
+ & \textit{Type / units:} integer / percent\\
+ & \textit{Allowed:} 0 to 100\\
+ & \textit{Missing n (\%):} 4 (0.219\%)\\
+ & \textit{Source:} NOAA RHAV\\
+ & \textit{Transformation:} Unchanged\\
+ & \textit{Definition source:} NOAA GHCN-Daily readme.txt\\
+ & \textit{Observed:} 18 to 99\\\midrule
+year & Calendar year\\[-2pt]
+ & \textit{Type / units:} integer / year\\
+ & \textit{Allowed:} 2020–2024\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} date\\
+ & \textit{Transformation:} Year from date\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} 2020 to 2024\\\midrule
+month & Calendar month\\[-2pt]
+ & \textit{Type / units:} integer / month 1–12\\
+ & \textit{Allowed:} 1 to 12\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} date\\
+ & \textit{Transformation:} Month from date\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} 1 to 12\\\midrule
+season & Meteorological season\\[-2pt]
+ & \textit{Type / units:} category / category\\
+ & \textit{Allowed:} Winter; Spring; Summer; Fall\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} month\\
+ & \textit{Transformation:} Dec-Feb winter; Mar-May spring; Jun-Aug summer; Sep-Nov fall\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} Fall; Spring; Summer; Winter\\\midrule
+weekend & Weekend indicator\\[-2pt]
+ & \textit{Type / units:} binary / 0/1\\
+ & \textit{Allowed:} 0; 1\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} date\\
+ & \textit{Transformation:} 1 for Saturday/Sunday; 0 otherwise\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} 0 to 1\\\midrule
+aqi\_yesterday & Previous calendar day's AQI\\[-2pt]
+ & \textit{Type / units:} integer / AQI points\\
+ & \textit{Allowed:} Nonnegative AQI points or NA\\
+ & \textit{Missing n (\%):} 1 (0.055\%)\\
+ & \textit{Source:} aqi\\
+ & \textit{Transformation:} Lag one calendar day; first day NA\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} 29 to 346\\\midrule
+unhealthy & AQI above 100 indicator\\[-2pt]
+ & \textit{Type / units:} binary / 0/1\\
+ & \textit{Allowed:} 0; 1\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} aqi\\
+ & \textit{Transformation:} 1 if AQI \textgreater{}100; otherwise 0\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} 0 to 1\\\midrule
+rain\_day & Measurable precipitation indicator\\[-2pt]
+ & \textit{Type / units:} binary / 0/1\\
+ & \textit{Allowed:} 0; 1\\
+ & \textit{Missing n (\%):} 0 (0.000\%)\\
+ & \textit{Source:} precip\_in\\
+ & \textit{Transformation:} 1 if precipitation \textgreater{}0; otherwise 0\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} 0 to 1\\\midrule
+wind\_band & Daily wind speed band\\[-2pt]
+ & \textit{Type / units:} category / category\\
+ & \textit{Allowed:} Calm (under 5 mph); Light (5 to under 10 mph); Breezy (10 mph or more)\\
+ & \textit{Missing n (\%):} 7 (0.383\%)\\
+ & \textit{Source:} wind\_mph\\
+ & \textit{Transformation:} Under 5; 5 to under 10; 10 or more mph\\
+ & \textit{Definition source:} Analyst-approved derivation, scripts/05\_clean.R\\
+ & \textit{Observed:} Breezy (10 mph or more); Calm (under 5 mph); Light (5 to under 10 mph)\\\midrule
+tmax\_yesterday\_f & Previous day's high temperature\\[-2pt]
+ & \textit{Type / units:} number / degrees F\\
+ & \textit{Allowed:} Observed weather or NA\\
+ & \textit{Missing n (\%):} 1 (0.055\%)\\
+ & \textit{Source:} tmax\_f\\
+ & \textit{Transformation:} Lag one calendar day; first day NA\\
+ & \textit{Definition source:} NOAA definition; analyst-approved lag\\
+ & \textit{Observed:} 41 to 114.08\\\midrule
+tmin\_yesterday\_f & Previous day's low temperature\\[-2pt]
+ & \textit{Type / units:} number / degrees F\\
+ & \textit{Allowed:} Observed weather or NA\\
+ & \textit{Missing n (\%):} 1 (0.055\%)\\
+ & \textit{Source:} tmin\_f\\
+ & \textit{Transformation:} Lag one calendar day; first day NA\\
+ & \textit{Definition source:} NOAA definition; analyst-approved lag\\
+ & \textit{Observed:} 31.1 to 84.02\\\midrule
+precip\_yesterday\_in & Previous day's precipitation\\[-2pt]
+ & \textit{Type / units:} number / inches\\
+ & \textit{Allowed:} Nonnegative or NA\\
+ & \textit{Missing n (\%):} 1 (0.055\%)\\
+ & \textit{Source:} precip\_in\\
+ & \textit{Transformation:} Lag one calendar day; first day NA\\
+ & \textit{Definition source:} NOAA definition; analyst-approved lag\\
+ & \textit{Observed:} 0 to 2.1614173\\\midrule
+wind\_yesterday\_mph & Previous day's average wind speed\\[-2pt]
+ & \textit{Type / units:} number / mph\\
+ & \textit{Allowed:} Nonnegative or NA\\
+ & \textit{Missing n (\%):} 8 (0.438\%)\\
+ & \textit{Source:} wind\_mph\\
+ & \textit{Transformation:} Lag one calendar day; first day and missing prior wind NA\\
+ & \textit{Definition source:} NOAA definition; analyst-approved lag\\
+ & \textit{Observed:} 0.44738726 to 18.342878\\\midrule
+humidity\_yesterday\_pct & Previous day's average relative humidity\\[-2pt]
+ & \textit{Type / units:} integer / percent\\
+ & \textit{Allowed:} 0 to 100 or NA\\
+ & \textit{Missing n (\%):} 5 (0.274\%)\\
+ & \textit{Source:} humidity\_pct\\
+ & \textit{Transformation:} Lag one calendar day; first day and missing prior humidity NA\\
+ & \textit{Definition source:} NOAA definition; analyst-approved lag\\
+ & \textit{Observed:} 18 to 99\\\midrule
+\end{longtable}

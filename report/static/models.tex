@@ -1,0 +1,224 @@
+\section{Predictive models}
+\noindent Targets: daily AQI (AQI points) and the indicator for AQI above 100. Table~\ref{tab:predictors} lists the approved predictors for both models.
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Approved model predictors}\label{tab:predictors}
+\begin{tabularx}{\linewidth}{@{}p{0.28\linewidth}X p{0.18\linewidth}@{}}
+\toprule
+Predictor & Information available in principle at beginning of target day & Units \\
+\midrule
+aqi\_yesterday & Previous calendar day's AQI, subject to actual publication timing & AQI points \\
+tmax\_yesterday\_f & Previous calendar day's observed daily high & F \\
+wind\_yesterday\_mph & Previous calendar day's observed average wind speed & mph \\
+season & Target day's known meteorological season & Categorical \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Use season as a factor with one reference category; Spring confirmed by the analyst because it had the lowest descriptive mean and unhealthy share. The three other seasonal coefficients compare to that reference, holding other predictors fixed. Actual availability of previous-day finalized EPA/NOAA data at prediction time is not established; historical archives may be delayed or revised, so this is a retrospective approximation rather than proof of operational forecast feasibility. Same-day AQI, AQI category, unhealthy target, defining pollutant, monitoring counts and same-day observed weather are excluded as predictors.
+
+Read-only R complete-case verification on 2026-12-22: both targets have zero missing values, season has zero missing, lagged AQI and lagged high temperature each have one missing, lagged wind has eight missing. The complete-case masks for both target-plus-predictors sets are identical: 1,819/1,827 (99.56\%) observations usable, eight exclusions. Jan 1, 2020 lacks all three previous-day values because the data start there; the other seven exclusions are due solely to missing previous-day wind on target dates 2023-01-15, 2023-01-16, 2023-01-19, 2023-03-18, 2023-05-04, 2023-05-13, 2023-05-14. All dates and all 23 variables remain in the original processed CSV. No imputation. In-sample fit/evaluation only as instructed; cannot establish out-of-sample forecast accuracy; report limitations and out-of-range LPM predictions.
+Yesterday's high temperature and humidity: r = -0.871 (N=1822), and high/low temperature: r = 0.935 (N=1826); flag absolute correlation above 0.8. For the chosen three numeric predictors, paired correlations are 0.406 (prior AQI vs high temperature, N=1826), -0.330 (prior AQI vs wind, N=1819), and 0.279 (prior high temperature vs wind, N=1819), none above 0.8 in absolute value. A single Pearson r for unordered season is not appropriate. Seasonal patterns and temperature may overlap; fitted effects will be conditional on other predictors.
+\noindent In the fitted equations, $A$ is previous-day AQI, $T$ is previous-day high temperature in degrees F, $W$ is previous-day wind in mph, and each $I$ is a season indicator (Spring is the reference). Raw fitted probabilities are not truncated.
+\subsection{Numerical AQI regression}
+\begin{equation}\begin{aligned}
+\widehat{\mathrm{AQI}}&=17.469602+0.664196A+0.185592T-1.785615W\\
+&\quad +3.501452I_{\mathrm{Winter}}+8.573935I_{\mathrm{Summer}}+6.328664I_{\mathrm{Fall}}
+\end{aligned}\end{equation}
+\noindent\emph{See Table~\ref{tab:aqicoeff}.}\par
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Numerical AQI regression coefficients}\label{tab:aqicoeff}
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+Term & Estimate & Std. error & p-value \\
+\midrule
+Intercept & 17.469602 & 4.184116 & 3.118e-5 \\
+Previous AQI & 0.664196 & 0.018734 & 1.355e-209 \\
+Previous high temperature & 0.185592 & 0.055019 & 7.585e-4 \\
+Previous wind speed & -1.785615 & 0.218513 & 5.646e-16 \\
+Winter vs Spring & 3.501452 & 1.816519 & 5.407e-2 \\
+Summer vs Spring & 8.573935 & 1.786721 & 1.728e-6 \\
+Fall vs Spring & 6.328664 & 1.557749 & 5.058e-5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\emph{See Table~\ref{tab:aqifit}.}\par
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Numerical AQI regression fit}\label{tab:aqifit}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\toprule
+Fit measure & Value \\
+\midrule
+N & 1819 \\
+R-squared & 0.639790 \\
+Adjusted R-squared & 0.638598 \\
+In-sample RMSE (AQI points) & 21.244939 \\
+In-sample mean absolute error (AQI points) & 15.031288 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\smallskip\noindent\textbf{1. R\textsuperscript{2}}\par
+
+The R\textsuperscript{2} of 63.98\% means the model explains about 64\% of the differences in daily AQI across the 1,819 historical observations used to fit it. I think this shows that the four predictors are useful for understanding changes in air quality. However, about 36\% of the variation remains unexplained. This does not mean the model will explain 64\% of future AQI.
+
+\smallskip\noindent\textbf{2. RMSE}\par
+
+The RMSE of 21.24 means the model's prediction errors are measured at about 21 AQI points, with larger errors having more influence on this measurement. The mean absolute error is 15.03 AQI points, which represents the average size of the absolute prediction errors. Together, these measurements show that the model provides useful estimates but can still make noticeable mistakes.
+
+\smallskip\noindent\textbf{3. Coefficients}\par
+
+Yes, all four predictors supported my original expectations. Higher AQI and higher temperatures from the previous day were associated with higher predicted AQI, while stronger previous-day winds were associated with lower predicted AQI. Winter, summer, and fall all had higher estimated AQI than spring. These relationships account for the other predictors in the model. Winter's difference from spring was less statistically convincing than the other seasonal differences.
+
+\smallskip\noindent\textbf{4. Diagnostic figures}\par
+
+The diagnostic figures show that the model has difficulty predicting some days with extremely poor air quality. One example is September 13, 2020, when the actual AQI was 346 but the model predicted 165.88. The residual plot also suggests that prediction errors become more spread out when predicted AQI is higher. This makes me concerned that the model may be less reliable on the days when accurate predictions matter most.
+
+\smallskip\noindent\textbf{5. Strengths and limitations}\par
+
+I think the model's main strength is that it uses information from the previous day to estimate today's air quality and explains a meaningful amount of the variation in AQI. However, I would not want to rely on it by itself when deciding whether to issue a public air quality advisory. It can underestimate extremely unhealthy days, and its predictions have not yet been tested on future observations. Also, finalized measurements from the previous day might not always be available early enough for morning decisions. I would use it as one source of information rather than the only basis for a decision. \emph{See Figure~\ref{fig:model_aqi_predicted_vs_actual}.}\par
+\noindent\emph{See Figure~\ref{fig:model_aqi_residuals}.}\par
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=3.87in,keepaspectratio]{figures/model_aqi_predicted_vs_actual.pdf}
+\caption{Numerical AQI model: predicted versus actual AQI}\label{fig:model_aqi_predicted_vs_actual}
+\end{figure}
+\subsection{Linear probability model}
+\begin{equation}\begin{aligned}
+\widehat{p}&=-0.450022002+0.006363349A+0.002722321T-0.008643438W\\
+&\quad -0.009417459I_{\mathrm{Winter}}+0.009384173I_{\mathrm{Summer}}+0.005788565I_{\mathrm{Fall}}
+\end{aligned}\end{equation}
+\noindent\emph{See Table~\ref{tab:lpmcoeff}.}\par
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Linear probability model coefficients}\label{tab:lpmcoeff}
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+Term & Estimate & Std. error & p-value \\
+\midrule
+Intercept & -0.450022002 & 0.062654519 & 9.945e-13 \\
+Previous AQI & 0.006363349 & 0.000280523 & 1.770e-100 \\
+Previous high temperature & 0.002722321 & 0.000823874 & 9.707e-4 \\
+Previous wind speed & -0.008643438 & 0.003272101 & 8.324e-3 \\
+Winter vs Spring & -0.009417459 & 0.027201241 & 7.292e-1 \\
+Summer vs Spring & 0.009384173 & 0.026755036 & 7.258e-1 \\
+Fall vs Spring & 0.005788565 & 0.023326320 & 8.040e-1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\emph{See Table~\ref{tab:lpmfit}.}\par
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Linear probability model fit (historical sample)}\label{tab:lpmfit}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\toprule
+Metric & Result \\
+\midrule
+N used & 1819 \\
+Observed yes share & 387/1819 = 21.275426\% \\
+Average raw fitted probability & 0.212754260582738 \\
+R-squared & 0.39574561444391 \\
+Minimum fitted value & -0.230095375046527 \\
+Maximum fitted value & 1.97725015229335 \\
+Below zero & 372/1819 = 20.45\% \\
+Above one & 14/1819 = 0.77\% \\
+Outside [0,1] & 386/1819 = 21.22\% \\
+Correct classifications at 0.5 & 1567/1819 = 86.15\% \\
+Majority class (always no) accuracy & 1432/1819 = 78.72\% \\
+True-positive rate & 187/387 = 48.32\% \\
+True-negative rate & 1380/1432 = 96.37\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\emph{See Table~\ref{tab:confusion}.}\par
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Classification counts at the approved probability cutoff}\label{tab:confusion}
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+Actual & Predicted no & Predicted yes & Total \\
+\midrule
+No & 1380 & 52 & 1432 \\
+Yes & 200 & 187 & 387 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\smallskip\noindent\textbf{1. R\textsuperscript{2}}\par
+
+The R\textsuperscript{2} of 39.57\% means the model explains about 40\% of the variation in whether a day is unhealthy or not across the 1,819 observations. This suggests the four predictors provide some useful information, but a considerable amount of the variation remains unexplained. It also does not mean the model is 40\% accurate.
+
+\smallskip\noindent\textbf{2. Accuracy}\par
+
+The model's classification accuracy is 86.15\%, which is higher than the baseline accuracy of 78.72\%. This means the model correctly classified more days than simply predicting that every day would have an AQI of 100 or lower. However, overall accuracy does not tell the whole story because the model still misses more than half of the actual unhealthy days.
+
+\smallskip\noindent\textbf{3. Coefficients}\par
+
+Most of the coefficients supported my original expectations. Higher AQI and higher temperatures from the previous day were associated with a greater probability of an unhealthy day, while stronger winds were associated with a lower probability. Summer and fall also had positive coefficients compared with spring. However, winter had a small negative coefficient, which went against my expectation. These relationships account for the other predictors in the model, and the seasonal differences were relatively small and statistically uncertain.
+
+\smallskip\noindent\textbf{4. Classification errors}\par
+
+Missing 200 of the 387 unhealthy days concerns me because the model classified those days as having an AQI of 100 or lower using the 0.5 probability cutoff, even though the actual AQI exceeded 100. As an air quality management official, this could lead to not issuing an advisory when one may have been needed. Even though the overall accuracy is fairly high, missing these unhealthy days is an important weakness.
+
+\smallskip\noindent\textbf{5. Model limitations}\par
+
+The model produced 386 predictions outside the valid probability range, representing 21.22\% of the modeling sample. This means some estimates were below 0\% or above 100\%, even though probabilities should fall between those values. It makes the model less practical to use directly for predicting the chance of an unhealthy day. Also, its 86.15\% classification accuracy is based on the historical observations used to fit the model, not verified performance on future days. \emph{See Figure~\ref{fig:model_lpm_probabilities_by_actual}.}\par
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=3.87in,keepaspectratio]{figures/model_lpm_probabilities_by_actual.pdf}
+\caption{Linear probability model: fitted probabilities by actual unhealthy status}\label{fig:model_lpm_probabilities_by_actual}
+\end{figure}
+\subsection{Quantitative slope comparisons}
+1. Yesterday's AQI increases by 10 points
+
+Holding the other predictors constant, the numerical model predicts today's AQI will increase by about 6.64 points. The linear probability model estimates that the chance of an unhealthy day increases by about 6.36 percentage points.
+
+2. Yesterday's high temperature increases by 10\textdegree{}F
+
+The numerical model predicts today's AQI will increase by about 1.86 points. The linear probability model estimates that the chance of an unhealthy day increases by about 2.72 percentage points.
+
+3. Yesterday's wind speed increases by 5 mph
+
+The numerical model predicts today's AQI will decrease by about 8.93 points. The linear probability model estimates that the chance of an unhealthy day decreases by about 4.32 percentage points.
+
+4. Summer compared with spring
+
+Holding the other predictors constant, the numerical model predicts an AQI about 8.57 points higher in summer than in spring. The linear probability model estimates that the chance of an unhealthy day is about 0.94 percentage points higher in summer.
+
+\textbf{Scope of comparisons (explicitly approved clarification):} all four comparisons, including temperature and wind, hold all other approved predictors constant. All eight magnitudes, units, signs, and percentage-point conversions verified against the full-precision coefficients recorded above. The small summer LPM estimate remains statistically uncertain as documented earlier. Association only; no causal or future-performance claim.
+\subsection{Approved hypothetical scenarios}
+\noindent\emph{See Table~\ref{tab:cases}.}\par
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{Approved hypothetical scenarios and predictions}\label{tab:cases}
+\begin{tabularx}{\linewidth}{@{}X r r r l r r@{}}
+\toprule
+Case & Prior AQI & Prior high (F) & Prior wind (mph) & Season & Predicted AQI & Raw probability \\
+\midrule
+Lower-concern morning & 50 & 70 & 7 & Spring & 51.17 & -0.001796148 \\
+Potentially concerning hot day & 100 & 100 & 4 & Summer & 103.88 & 0.433355429 \\
+Continued poor air quality & 150 & 95 & 3 & Fall & 135.70 & 0.742959124 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\smallskip\noindent\textbf{1. Case 1 — Negative probability estimate}\par
+
+The negative probability estimate of -0.18\% shows one of the limitations of the linear probability model. Probabilities cannot actually be negative, so this prediction is not realistic or usable as an actual probability. It shows that even though the model can provide estimates, some of its predictions fall outside the valid probability range.
+
+\smallskip\noindent\textbf{2. Case 2 — Disagreement between the models}\par
+
+The disagreement between the models is important because the numerical model predicts an AQI of 103.88, which is above the unhealthy threshold of 100. However, the linear probability model estimates a 43.34\% chance of an unhealthy day, which is below the 50\% cutoff. This means the models give different signals about the same conditions. As an air quality management official, I would be cautious about making an advisory decision based on either prediction alone.
+
+\smallskip\noindent\textbf{3. Case 3 — Higher concern}\par
+
+Both models suggest that Case 3 has a higher risk of unhealthy air quality. The numerical model predicts an AQI of 135.70, while the linear probability model estimates a 74.30\% chance of exceeding an AQI of 100. Since both results point toward worse air quality, this scenario gives a stronger warning than the other two. However, neither prediction guarantees what the actual AQI will be.
+
+\smallskip\noindent\textbf{4. Overall — Using the predictions for advisory decisions}\par
+
+I would use both models as additional information when considering whether to issue a public air quality advisory, rather than relying entirely on either one. The predictions can help identify situations that deserve more attention, but the limitations of both models mean they should not replace actual air quality measurements or other available information. When the models disagree, like in Case 2, I would be especially cautious before making a decision.

@@ -1,0 +1,77 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,textcomp}
+\usepackage{amsmath,graphicx,booktabs,tabularx,longtable,float,array}
+\usepackage{xcolor,titlesec,caption,placeins}
+\usepackage[hidelinks]{hyperref}
+\definecolor{reportblue}{HTML}{0072B2}
+\titleformat{\section}{\Large\bfseries\color{reportblue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries\color{reportblue}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{reportblue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.0ex}{0.45ex}
+\titlespacing*{\subsection}{0pt}{0.7ex}{0.35ex}
+\titlespacing*{\subsubsection}{0pt}{0.55ex}{0.25ex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.15em}
+\setlength{\intextsep}{5pt plus 2pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 1pt}
+\setlength{\floatsep}{5pt plus 2pt minus 1pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.78}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\linespread{0.95}
+\raggedbottom
+\setlength{\tabcolsep}{4pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.4in}
+{\color{reportblue}\LARGE\bfseries Fresno County Air Quality: A Descriptive and Predictive Analysis\par}
+\vspace{0.7in}
+{\Large Jacob de Sousa\par}
+{\large BUAN 314-370\par}
+\vspace{0.4in}
+Report date: December 24, 2026\par
+\vfill
+\textbf{GitHub repository}\par
+\url{https://github.com/jacobds0611-OmniAnalyst/buan314-370-project-desousa-redo}\par
+\medskip
+Interactive report: \url{https://jacobds0611-omnianalyst.github.io/buan314-370-project-desousa-redo/}\par
+\end{titlepage}
+\setcounter{page}{2}
+\input{executive_summary}
+\input{business_problem}
+\input{data}
+\input{cleaning}
+\input{eda}
+\FloatBarrier
+\input{models}
+\FloatBarrier
+\input{findings}
+\input{limitations}
+\input{next_steps}
+\clearpage
+\typeout{BUAN MAIN PAGE COUNT INCLUDING TITLE: \number\numexpr\value{page}-1\relax}
+\nocite{menne2012}
+\bibliographystyle{plain}
+\begingroup\raggedright
+\bibliography{references}
+\endgroup
+\clearpage
+\input{supplementary}
+\clearpage
+\appendix
+\input{appendix_a}
+\clearpage
+\input{appendix_b}
+\clearpage
+\input{appendix_c}
+\end{document}
