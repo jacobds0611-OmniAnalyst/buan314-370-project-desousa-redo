@@ -10,8 +10,8 @@ Repository: https://github.com/jacobds0611-OmniAnalyst/buan314-370-project-desou
 - [Proposal](documentation/proposal.md).
 - [Static report PDF](report/Fresno_County_Air_Quality_Report.pdf): compiled in Overleaf, December 24, 2026; 14 main pages including title, 1 reference page, 8 supplementary pages and 6 lettered appendix pages (29 total). [LaTeX source](report/static/).
 - Interactive report: [standalone HTML](docs/index.html); built and audited locally. [GitHub Pages report](https://jacobds0611-omnianalyst.github.io/buan314-370-project-desousa-redo/) (published and assistant-tested on December 24, 2026; independent student verification remains outstanding).
-- [Presentation slides (PDF)](presentation/BUAN314_slides.pdf): 14 slides, eight existing analytical visuals. Jacob reported on December 24 that Professor Levkof canceled the recording requirement; no recording URL is supplied. The separate student postmortem remains outstanding.
-- [Postmortem](documentation/postmortem.md): student reflection outstanding; [interim evidence tally](documentation/postmortem_evidence.md) prepared.
+- [Presentation slides (PDF)](presentation/BUAN314_slides.pdf): 14 slides, eight existing analytical visuals. Jacob reported on December 24 that Professor Levkof canceled the recording requirement; no recording URL is supplied. The separate student postmortem is linked below.
+- [Postmortem](documentation/postmortem.md): student-authored task ratings and six reflections saved after evidence review; [evidence tally](documentation/postmortem_evidence.md). Independent verification of three evidence counts is not confirmed; the student chose to retain substantive wording after review.
 
 ## Three problem statements
 
