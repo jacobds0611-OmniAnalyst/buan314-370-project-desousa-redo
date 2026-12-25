@@ -148,8 +148,6 @@ The matrix also helped explain which variables were useful for the models. Yeste
 
 # 5. Predictive models
 
-[Technical supporting excerpts from model_plan.md with existing sources. Confirm concise predictor-selection rationale; no new analysis.]
-
 | Predictor | Information available in principle at beginning of target day | Units |
 |---|---|---|
 | aqi_yesterday | Previous calendar day's AQI, subject to actual publication timing | AQI points |
@@ -157,9 +155,11 @@ The matrix also helped explain which variables were useful for the models. Yeste
 | wind_yesterday_mph | Previous calendar day's observed average wind speed | mph |
 | season | Target day's known meteorological season | Categorical |
 
-Use season as a factor with one reference category; Spring confirmed by the analyst because it had the lowest descriptive mean and unhealthy share. The three other seasonal coefficients compare to that reference, holding other predictors fixed. Actual availability of previous-day finalized EPA/NOAA data at prediction time is not established; historical archives may be delayed or revised, so this is a retrospective approximation rather than proof of operational forecast feasibility. Same-day AQI, AQI category, unhealthy target, defining pollutant, monitoring counts and same-day observed weather are excluded as predictors.
+Previous-day AQI was selected because it had the strongest eligible numerical association with both outcomes (r = 0.785 with AQI and 0.621 with unhealthy status). Yesterday's high temperature was positively related to both (0.367 and 0.333), and yesterday's wind speed was negatively related to both (-0.339 and -0.206). Season was selected because average AQI and the percentage of unhealthy days differed substantially by season. All four inputs are known in principle at the start of the target day, subject to reporting delays. Humidity was excluded because it strongly overlapped with temperature; precipitation had weaker relationships with the outcomes.
 
-Read-only R complete-case verification on 2026-12-22: both targets have zero missing values, season has zero missing, lagged AQI and lagged high temperature each have one missing, lagged wind has eight missing. The complete-case masks for both target-plus-predictors sets are identical: 1,819/1,827 (99.56%) observations usable, eight exclusions. Jan 1, 2020 lacks all three previous-day values because the data start there; the other seven exclusions are due solely to missing previous-day wind on target dates 2023-01-15, 2023-01-16, 2023-01-19, 2023-03-18, 2023-05-04, 2023-05-13, 2023-05-14. All dates and all 23 variables remain in the original processed CSV. No imputation. Later fit both on the identical complete cases, and verify N again. In-sample fit/evaluation only as instructed; cannot establish out-of-sample forecast accuracy; report limitations and out-of-range LPM predictions.
+Spring is the reference season because it had the lowest descriptive mean AQI and unhealthy share. The three other seasonal coefficients compare to that reference, holding other predictors fixed. Actual availability of previous-day finalized EPA/NOAA data at prediction time is not established; historical archives may be delayed or revised, so this is a retrospective approximation rather than proof of operational forecast feasibility. Same-day AQI, AQI category, unhealthy target, defining pollutant, monitoring counts and same-day observed weather are excluded as predictors.
+
+Model sample: both targets have zero missing values, season has zero missing, lagged AQI and lagged high temperature each have one missing, lagged wind has eight missing. Both models use the same complete cases: 1,819/1,827 (99.56%) observations usable, eight exclusions. Jan 1, 2020 lacks all three previous-day values because the data start there; the other seven exclusions are due solely to missing previous-day wind on target dates 2023-01-15, 2023-01-16, 2023-01-19, 2023-03-18, 2023-05-04, 2023-05-13, 2023-05-14. All dates and all 23 variables remain in the original processed CSV. No imputation. Both models were fitted and evaluated only on historical observations; future forecasting accuracy has not been established.
 
 ## Numerical AQI regression
 
@@ -207,7 +207,7 @@ Fitted probability = -0.450022002 + 0.006363349 * prior AQI + 0.002722321 * prio
 |---|---:|
 | N used | 1,819 |
 | Observed yes share | 387/1,819 = 21.275426% |
-| Average raw fitted probability | 0.212754260582738 |
+| Average raw fitted probability | 0.2128 |
 | R-squared | 0.39574561444391 |
 | Minimum fitted value | -0.230095375046527 |
 | Maximum fitted value | 1.97725015229335 |
@@ -268,9 +268,9 @@ The numerical model predicts today's AQI will decrease by about 8.93 points. The
 
 Holding the other predictors constant, the numerical model predicts an AQI about 8.57 points higher in summer than in spring. The linear probability model estimates that the chance of an unhealthy day is about 0.94 percentage points higher in summer.
 
-**Scope of comparisons (explicitly approved clarification):** all four comparisons, including temperature and wind, hold all other approved predictors constant. All eight magnitudes, units, signs, and percentage-point conversions verified against the full-precision coefficients recorded above. The small summer LPM estimate remains statistically uncertain as documented earlier. Association only; no causal or future-performance claim.
+**Scope of comparisons:** all four comparisons, including temperature and wind, hold all other predictors constant. The comparisons use the full-precision coefficients. The small summer LPM estimate remains statistically uncertain as documented earlier. Association only; no causal or future-performance claim.
 
-## Approved hypothetical scenarios
+## Hypothetical scenarios
 
 | Case | Previous AQI | Previous high F | Previous wind mph | Target season | Predicted AQI | Raw fitted probability |
 |---|---:|---:|---:|---|---:|---:|
@@ -382,7 +382,7 @@ Only the scope and join below have been approved and executed. No rows with miss
 |---|---|---|---:|---:|---|
 | 1 | Select Fresno County from five annual nationwide EPA files | Project geography and years | 1631727 | 1827 | scripts/03_join.R |
 | 2 | Select station USW00093193 and 2020-2024 weather | Match AQI scope | 30291 | 1827 | scripts/03_join.R |
-| 3 | One-to-one left join on calendar date; retain all AQI dates and missing weather | Analyst approved preservation | 1827 | 1827 | scripts/03_join.R |
+| 3 | One-to-one left join on calendar date; retain all AQI dates and missing weather | Preserve valid AQI observations and available weather | 1827 | 1827 | scripts/03_join.R |
 
 Expected and actual joined row count: 1827. No dates dropped at join. Intermediate file preserves all source columns except the duplicate weather date key; the final analytical column selection and unit conversions await approval.
 
@@ -400,6 +400,6 @@ Final analytical data: 1827 rows x 23 columns. No rows removed after joining; no
 
 # Appendix C. AI-use statement
 
-AI tools, including ChatGPT and Claude, were used throughout this project. ChatGPT assisted with writing and running R scripts, data analysis, generating figures and tables, documentation, and reviewing interpretations. Claude was used as a sounding board to discuss analytical concepts, think through project decisions, and improve my understanding of the material.
+AI tools, including ChatGPT and Claude, were used throughout this project. ChatGPT assisted with writing and running R scripts, data analysis, generating figures and tables, documentation, and reviewing interpretations. Claude was used as a sounding board to discuss analytical concepts, think through project decisions, and improve my understanding of the material. Claude also independently reviewed and checked the completed redo project; its review included numerical findings, predictor timing, reproducibility, interactive report behavior, and assignment compliance. The reported independent audit informed the final corrections.
 
 I was responsible for selecting the project topic, developing the research questions and expectations, reviewing the analytical process, and writing and approving the final interpretations and recommendations. I also independently checked six selected descriptive statistics using Excel. AI-generated work was reviewed throughout the project, and the prompt log documents the assistance and review process.

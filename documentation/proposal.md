@@ -1,4 +1,4 @@
-# Proposal - finalized problem statements; preliminary viability scorecard
+# Proposal - finalized problem statements and viability scorecard
 
 ## Decision-maker
 Air quality management official in Fresno County (student selected).
@@ -43,22 +43,22 @@ Exact excerpts from the approved statements are shown below. The row unit for th
 - Objective measure: count of days with observed AQI > 100 on which no advisory is issued. `date` and `unhealthy` are present; advisory decisions/history are not present, so the objective cannot be evaluated for actual past advisories with these data alone.
 - Inputs: existing numeric AQI estimates and linear probability model estimates from the four approved predictors, subject to their documented limitations; actual advisory records, staffing capacity and communication resource limits would be needed for a future prescriptive analysis. No new variable or optimization is introduced here.
 
-Prompt 1.4 wording review: complete and approved for documentation. Original working drafts and contemporaneous EDA/model traceability records remain part of the project's historical record; no analysis, data, figures or results were changed. The preliminary viability scorecard below is retained as previously documented, pending its separate review.
+Prompt 1.4 wording review: complete and approved for documentation. Original working drafts and contemporaneous EDA/model traceability records remain part of the project's historical record; no analysis, data, figures or results were changed. The viability scorecard below was updated on December 24, 2026, using the completed validation and source records. The earlier preliminary version remains in Git history.
 
-## Preliminary viability scorecard
+## Final viability review (December 24, 2026)
 
 | Criterion | Status | Evidence or remaining check |
 |---|---|---|
-| Access | Concern | EPA and NOAA public download portals located; raw file download and student confirmation pending. |
-| License | Pass (academic use and data redistribution evidence documented) | EPA AirData AQS dataset-specific public-domain guidance and NOAA GHCN-Daily US-station scope support academic replication with attribution. The exact USW00093193 CSV is from a US location; non-US restrictions are not applicable. See [source-specific terms and citations](data_provenance.md). Archived EPA FileFormats.html has third-party GPL notices; document redistribution compliance remains a pre-publication check. |
+| Access | Pass | EPA and NOAA public portals and six archived source files supplied by the student; hashes and dimensions verified in R. Initial SSL download failure documented; source dictionaries manually obtained. See [provenance](data_provenance.md). |
+| License | Pass (academic use and data redistribution evidence documented) | EPA AirData AQS dataset-specific public-domain guidance and NOAA GHCN-Daily US-station scope support academic replication with attribution. The exact USW00093193 CSV is from a US location; non-US restrictions are not applicable. See [source-specific terms and citations](data_provenance.md). Archived EPA FileFormats.html has third-party GPL notices; third-party component notices and GPL v2 text were added before publication. |
 | Relevance | Pass | AQI and binary AQI >100, weather, calendar, pollutant. |
 | Granularity | Pass | One row per calendar day in Fresno County. |
-| Size | Pass | 1,827 observations, 18 variables, 2020-01-01 through 2024-12-31. |
+| Size | Pass | 1,827 observations, 23 variables, 2020-01-01 through 2024-12-31. |
 | Variable mix | Pass | Multiple numeric variables, season and defining pollutant; binary target. |
-| Correlation | Pass (preliminary) | Previous-day AQI correlates 0.785 with AQI and 0.621 with binary target (1,826 paired rows). Previous-day high temperature 0.367 and 0.333. R verification pending. |
-| Documentation | Concern | Publisher documentation identified; exact station and variable/units checks pending. |
-| Provenance | Concern | Exact station and raw-file identity and merge must be verified. |
+| Correlation | Pass | Previous-day AQI correlates 0.785 with AQI and 0.621 with binary target (1,826 paired rows). Previous-day high temperature 0.367 and 0.333. Saved correlation matrix and pair counts verified; see [model plan](model_plan.md). |
+| Documentation | Pass | Station USW00093193, publisher definitions, units, 23-variable codebook and wrangling log documented. |
+| Provenance | Concern | Exact station, raw-file hashes, dimensions, join and validation confirmed. Original retrieval dates and exact NOAA daily build remain unverified; see [provenance](data_provenance.md). |
 | Privacy and ethics | Pass | No individual identifiers in supplied dataset. |
-| Room to grow | Concern | Advisory decision possible; staffing, communications budget, past advisory and impact data not included. |
+| Room to grow | Pass | Descriptive and predictive analyses completed; future prescriptive work requires staffing, communications budget, past advisory and impact data. |
 
 Sources: https://aqs.epa.gov/aqsweb/airdata/download_files.html ; https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt

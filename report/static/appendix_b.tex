@@ -11,16 +11,16 @@ Step & Approved change & Reason & Before & After & Script \\
 \midrule
 1 & Select Fresno County from five annual nationwide EPA files & Project geography and years & 1631727 & 1827 & scripts/03\_join.R \\
 2 & Select station USW00093193 and 2020-2024 weather & Match AQI scope & 30291 & 1827 & scripts/03\_join.R \\
-3 & One-to-one left join on calendar date; retain all AQI dates and missing weather & Analyst approved preservation & 1827 & 1827 & scripts/03\_join.R \\
+3 & One-to-one left join on calendar date; retain all AQI dates and missing weather & Preserve valid AQI observations and available weather & 1827 & 1827 & scripts/03\_join.R \\
 \bottomrule
 \end{tabularx}
 \end{table}
 Expected and actual joined row count: 1827. No dates dropped at join. Intermediate file preserves all source columns except the duplicate weather date key; the final analytical column selection and unit conversions await approval.
-\subsection*{Approved analytical preparation}
+\subsection*{Analytical preparation}
 \begin{table}[H]
 \centering
 \footnotesize
-\caption{Approved analytical preparation}\label{tab:wr2}
+\caption{Analytical preparation}\label{tab:wr2}
 \begin{tabularx}{\linewidth}{@{}r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}p{0.19\linewidth}@{}}
 \toprule
 Step & Approved change & Reason & Before & After & Script \\

@@ -56,3 +56,7 @@ Decision for replication preparation: dataset-specific academic use and redistri
 - scripts/02_plan_join.R verified the date keys independently: 1827 distinct calendar dates per source, zero duplicates and zero unmatched dates. Join plan saved in documentation/join_plan.md; student approved the join, executed by scripts/03_join.R. Expected and actual row count 1827; intermediate has 121 columns. No imputation or deletion of missing observations.
 
 
+
+### Retrieval-date evidence (reviewed December 24, 2026)
+
+All five archived EPA ZIP members carry an internal modification date of June 26, 2026. The archived NOAA station CSV ends with an observation dated November 22, 2026. The student supplied the verified archived files on December 17, 2026. Claude's independent review reports an earlier November 30, 2026 upload of these files, but the original upload record and file identity have not been independently verified here. These are evidence of archive/content dates and a documented possession date, not exact publisher download timestamps. Plausible acquisition windows are June 26 to December 17 for EPA and November 22 to December 17 for NOAA, assuming the dated archive contents were not subsequently modified; the reported November 30 upload may narrow the upper bound for NOAA if confirmed. Original retrieval dates and exact NOAA daily build remain UNVERIFIED.

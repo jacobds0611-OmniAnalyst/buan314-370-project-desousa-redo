@@ -1,9 +1,9 @@
 \section{Predictive models}
-\noindent Targets: daily AQI (AQI points) and the indicator for AQI above 100. Table~\ref{tab:predictors} lists the approved predictors for both models.
+\noindent Targets: daily AQI (AQI points) and the indicator for AQI above 100. Table~\ref{tab:predictors} lists the predictors for both models.
 \begin{table}[!htbp]
 \centering
 \footnotesize
-\caption{Approved model predictors}\label{tab:predictors}
+\caption{Model predictors}\label{tab:predictors}
 \begin{tabularx}{\linewidth}{@{}p{0.28\linewidth}X p{0.18\linewidth}@{}}
 \toprule
 Predictor & Information available in principle at beginning of target day & Units \\
@@ -15,10 +15,12 @@ season & Target day's known meteorological season & Categorical \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Use season as a factor with one reference category; Spring confirmed by the analyst because it had the lowest descriptive mean and unhealthy share. The three other seasonal coefficients compare to that reference, holding other predictors fixed. Actual availability of previous-day finalized EPA/NOAA data at prediction time is not established; historical archives may be delayed or revised, so this is a retrospective approximation rather than proof of operational forecast feasibility. Same-day AQI, AQI category, unhealthy target, defining pollutant, monitoring counts and same-day observed weather are excluded as predictors.
+Previous-day AQI was selected because it had the strongest eligible numerical association with both outcomes (r = 0.785 with AQI and 0.621 with unhealthy status). Yesterday's high temperature was positively related to both (0.367 and 0.333), and yesterday's wind speed was negatively related to both (-0.339 and -0.206). Season was selected because average AQI and the percentage of unhealthy days differed substantially by season. All four inputs are known in principle at the start of the target day, subject to reporting delays. Humidity was excluded because it strongly overlapped with temperature; precipitation had weaker relationships with the outcomes.
 
-Read-only R complete-case verification on 2026-12-22: both targets have zero missing values, season has zero missing, lagged AQI and lagged high temperature each have one missing, lagged wind has eight missing. The complete-case masks for both target-plus-predictors sets are identical: 1,819/1,827 (99.56\%) observations usable, eight exclusions. Jan 1, 2020 lacks all three previous-day values because the data start there; the other seven exclusions are due solely to missing previous-day wind on target dates 2023-01-15, 2023-01-16, 2023-01-19, 2023-03-18, 2023-05-04, 2023-05-13, 2023-05-14. All dates and all 23 variables remain in the original processed CSV. No imputation. In-sample fit/evaluation only as instructed; cannot establish out-of-sample forecast accuracy; report limitations and out-of-range LPM predictions.
-Yesterday's high temperature and humidity: r = -0.871 (N=1822), and high/low temperature: r = 0.935 (N=1826); flag absolute correlation above 0.8. For the chosen three numeric predictors, paired correlations are 0.406 (prior AQI vs high temperature, N=1826), -0.330 (prior AQI vs wind, N=1819), and 0.279 (prior high temperature vs wind, N=1819), none above 0.8 in absolute value. A single Pearson r for unordered season is not appropriate. Seasonal patterns and temperature may overlap; fitted effects will be conditional on other predictors.
+Spring is the reference season because it had the lowest descriptive mean AQI and unhealthy share. The three other seasonal coefficients compare to that reference, holding other predictors fixed. Actual availability of previous-day finalized EPA/NOAA data at prediction time is not established; historical archives may be delayed or revised, so this is a retrospective approximation rather than proof of operational forecast feasibility. Same-day AQI, AQI category, unhealthy target, defining pollutant, monitoring counts and same-day observed weather are excluded as predictors.
+
+Model sample: both targets have zero missing values, season has zero missing, lagged AQI and lagged high temperature each have one missing, lagged wind has eight missing. Both models use the same complete cases: 1,819/1,827 (99.56\%) observations usable, eight exclusions. Jan 1, 2020 lacks all three previous-day values because the data start there; the other seven exclusions are due solely to missing previous-day wind on target dates 2023-01-15, 2023-01-16, 2023-01-19, 2023-03-18, 2023-05-04, 2023-05-13, 2023-05-14. All dates and all 23 variables remain in the original processed CSV. No imputation. Both models were fitted and evaluated only on historical observations; future forecasting accuracy has not been established.
+Yesterday's high temperature and humidity: r = -0.871 (N=1822), and high/low temperature: r = 0.935 (N=1826); correlations above 0.8 in absolute value indicate substantial overlap. For the chosen three numeric predictors, paired correlations are 0.406 (prior AQI vs high temperature, N=1826), -0.330 (prior AQI vs wind, N=1819), and 0.279 (prior high temperature vs wind, N=1819), none above 0.8 in absolute value. A single Pearson r for unordered season is not appropriate. Seasonal patterns and temperature may overlap; fitted effects will be conditional on other predictors.
 \noindent In the fitted equations, $A$ is previous-day AQI, $T$ is previous-day high temperature in degrees F, $W$ is previous-day wind in mph, and each $I$ is a season indicator (Spring is the reference). Raw fitted probabilities are not truncated.
 \subsection{Numerical AQI regression}
 \begin{equation}\begin{aligned}
@@ -84,7 +86,7 @@ I think the model's main strength is that it uses information from the previous 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.95\linewidth,height=3.87in,keepaspectratio]{figures/model_aqi_predicted_vs_actual.pdf}
-\caption{Numerical AQI model: predicted versus actual AQI}\label{fig:model_aqi_predicted_vs_actual}
+\caption{The numerical AQI model underestimated some extreme observations}\label{fig:model_aqi_predicted_vs_actual}
 \end{figure}
 \subsection{Linear probability model}
 \begin{equation}\begin{aligned}
@@ -121,7 +123,7 @@ Metric & Result \\
 \midrule
 N used & 1819 \\
 Observed yes share & 387/1819 = 21.275426\% \\
-Average raw fitted probability & 0.212754260582738 \\
+Average raw fitted probability & 0.2128 \\
 R-squared & 0.39574561444391 \\
 Minimum fitted value & -0.230095375046527 \\
 Maximum fitted value & 1.97725015229335 \\
@@ -139,7 +141,7 @@ True-negative rate & 1380/1432 = 96.37\% \\
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Classification counts at the approved probability cutoff}\label{tab:confusion}
+\caption{Classification counts at the 0.5 probability cutoff}\label{tab:confusion}
 \begin{tabularx}{\linewidth}{@{}X r r r@{}}
 \toprule
 Actual & Predicted no & Predicted yes & Total \\
@@ -171,7 +173,7 @@ The model produced 386 predictions outside the valid probability range, represen
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.95\linewidth,height=3.87in,keepaspectratio]{figures/model_lpm_probabilities_by_actual.pdf}
-\caption{Linear probability model: fitted probabilities by actual unhealthy status}\label{fig:model_lpm_probabilities_by_actual}
+\caption{High historical accuracy masked missed unhealthy days}\label{fig:model_lpm_probabilities_by_actual}
 \end{figure}
 \subsection{Quantitative slope comparisons}
 1. Yesterday's AQI increases by 10 points
@@ -190,13 +192,13 @@ The numerical model predicts today's AQI will decrease by about 8.93 points. The
 
 Holding the other predictors constant, the numerical model predicts an AQI about 8.57 points higher in summer than in spring. The linear probability model estimates that the chance of an unhealthy day is about 0.94 percentage points higher in summer.
 
-\textbf{Scope of comparisons (explicitly approved clarification):} all four comparisons, including temperature and wind, hold all other approved predictors constant. All eight magnitudes, units, signs, and percentage-point conversions verified against the full-precision coefficients recorded above. The small summer LPM estimate remains statistically uncertain as documented earlier. Association only; no causal or future-performance claim.
-\subsection{Approved hypothetical scenarios}
+\textbf{Scope of comparisons:} all four comparisons, including temperature and wind, hold all other predictors constant. The comparisons use the full-precision coefficients. The small summer LPM estimate remains statistically uncertain as documented earlier. Association only; no causal or future-performance claim.
+\subsection{Hypothetical scenarios}
 \noindent\emph{See Table~\ref{tab:cases}.}\par
 \begin{table}[!htbp]
 \centering
 \scriptsize
-\caption{Approved hypothetical scenarios and predictions}\label{tab:cases}
+\caption{Hypothetical scenarios and predictions}\label{tab:cases}
 \begin{tabularx}{\linewidth}{@{}X r r r l r r@{}}
 \toprule
 Case & Prior AQI & Prior high (F) & Prior wind (mph) & Season & Predicted AQI & Raw probability \\

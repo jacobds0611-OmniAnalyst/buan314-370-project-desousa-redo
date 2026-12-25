@@ -25,4 +25,8 @@ Timing adjustments: if running long, shorten the September/monthly discussion fi
 
 ## Slideshow-only delivery update - 2026-12-24
 
-Jacob reported that Professor Levkof canceled the recording; no recording is prepared. The finished slideshow-only PDF is `BUAN314_slides.pdf`, with the first 13 slides unchanged and slide 14 using factual points from the approved AI-use statement instead of blank personal-reflection prompts. It does not represent a completed student postmortem. The original timing/cue plan above is retained as historical planning evidence; the personal written postmortem remains a separate outstanding requirement.
+Jacob reported that Professor Levkoff canceled the recording; no recording is prepared. The finished slideshow-only PDF is `BUAN314_slides.pdf`, with the first 13 slides unchanged and slide 14 using factual points from the approved AI-use statement instead of blank personal-reflection prompts. It does not represent a completed student postmortem. The original timing/cue plan above is retained as historical planning evidence; the personal written postmortem remains a separate outstanding requirement.
+
+## Final postmortem slide revision - December 24, 2026
+
+Slide 14 now summarizes Jacob’s completed student-authored reflection: strongest partnership in R scripts and regression (entries 65–78); workflow inefficiency (111 and 121); earlier organization, clearer boundaries and independent checks (11, 39, 65 and 121). The first thirteen slides and existing charts were preserved. The prior slide and storyboard notes above document the historical delivery. See [postmortem](../documentation/postmortem.md).
