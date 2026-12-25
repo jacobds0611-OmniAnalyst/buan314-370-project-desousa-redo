@@ -58,3 +58,18 @@ File paths: D = data/processed/fresno_daily.csv (1,827 dates); T = output/tables
 3. Approved default all-year and all-season views for Figures 4 and 11; existing plan retains annual context for Q4. Any later model graphics and final report layout remain future decisions. Part 8 has not started.
 
 No implementation performed.
+
+
+## Prompt 11.1 implementation addendum — 2026-12-24
+
+The later approved Part 10 placement decisions add three static HTML counterparts to the original plan, preserving all sixteen figures:
+
+| Model figure | HTML placement and form | Source and record count | Check against saved results |
+|---|---|---|---|
+| Predicted versus actual AQI | Numerical model; scatter with equal axes and 45-degree line | model_aqi_predictions.csv, 1,819 fitted observations | N=1,819, R-squared 0.639790, RMSE 21.24 |
+| Fitted probability by actual unhealthy status | Linear probability model; two fixed histogram panels with shared bins/scales, 0.5 cutoff and 0/1 reference lines | model_lpm_probability_bins.csv, 46 bin rows, totaling 1,819 fitted observations | 1,432 actual no and 387 actual yes; 1,819 total |
+| Numerical model residuals | Supplementary; residual vs fitted scatter with zero reference line | model_aqi_predictions.csv, same 1,819 observations | maximum residual 181.65739646959 AQI points |
+
+Script 18 exports the view data to output/interactive_data.json (545,424 bytes). Base R; no extra packages. Shared daily records avoid duplicate raw scatter/explorer data. Native R boxplot summaries match all 20 saved group sample sizes and medians; all 293 outlier marks retained. The 36 right-inclusive histogram bins match the prototype. All summary tables and model predictions use existing saved results; no model refit or data changes. Full precision retained; no sampling. All proposed figures meet the 5,000-mark budget (largest raw view 3,654 points). Script 18 is included in the master sequence, but the complete 18-step replication and HTML embedding have not yet been tested. The original 17-step formal reproduction result remains historical and unchanged.
+
+The export validation passed, including parsed-JSON checks. Explorer default: 1,827 days, mean AQI 78.01, 388 unhealthy days (21.2%). No HTML, browser interaction, publication or independent student verification yet. Prompt 11.1 export ready for analyst review; 11.2 onward pending.

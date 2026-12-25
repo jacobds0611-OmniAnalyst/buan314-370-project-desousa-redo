@@ -21,3 +21,12 @@ Expected and actual joined row count: 1827. No dates dropped at join. Intermedia
 | 8 | Sort by date; create six previous-day variables | Prediction uses only earlier observations; first date remains NA | 1827 | 1827 | scripts/05_clean.R |
 
 Final analytical data: 1827 rows x 23 columns. No rows removed after joining; no imputation. There are 1815 complete rows with all six prior-day predictors, or 1819 with only prior-day AQI, high temperature and wind.
+
+
+## Interactive presentation export — Prompt 11.1 (2026-12-24)
+
+| Step | Presentation-only representation | Rows before | Rows after | Script |
+|---|---|---:|---:|---|
+| 9 | Shared daily records include only needed fields and a missing-weather display flag; all dates retained, full numeric precision, no sampling or imputation. Original processed CSV unchanged. | 1827 | 1827 | scripts/18_interactive_export.R |
+
+For the HTML views only: AQI histogram uses the original R 10-point right-inclusive bins (36 bins); seasonal weather boxplots use original R boxplot.stats (20 groups, 293 outliers, including duplicate marks). Missing measurements are excluded only from their corresponding plot pairs. Existing summary tables, correlation values/counts and model prediction/bin outputs are reused, not refitted or rounded at export. These representations do not change the analytical dataset or its row/column count.
